@@ -6,7 +6,9 @@ A Power BI report that looks at the UK Government Major Projects Portfolio from 
 
 ## Business problem
 
-A portfolio office needs a quick answer to three questions. How healthy is the portfolio? Which departments hold the red projects? Which projects forecast the biggest gap against their baseline budget?
+A portfolio management office (PMO) that oversees a large set of government projects needs one place to see where the portfolio stands. The information is spread across departments, delivery confidence ratings come from two different sources, and financial data is missing for some projects. That makes it hard to see where attention is needed.
+
+This report brings these pieces together so the office can look at the portfolio from different angles. Depending on the question, it can show how delivery confidence is distributed, which departments hold most of the red projects, how much of the portfolio has financial data, or how forecast spend compares with the baseline budget overall, by department and for individual projects.
 
 ## Data source
 

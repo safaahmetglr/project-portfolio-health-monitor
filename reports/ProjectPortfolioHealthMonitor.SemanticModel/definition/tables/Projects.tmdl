@@ -1,0 +1,385 @@
+table Projects
+	lineageTag: 27e36f8a-595a-4444-88f5-4147372477e1
+
+	measure 'Total Projects' = COUNTROWS(Projects)
+		formatString: 0
+		lineageTag: 3cc68461-692a-4c44-8302-140c3edbd5b4
+
+	measure 'Red Projects' =
+			
+			CALCULATE(
+			    COUNTROWS(Projects),
+			    KEEPFILTERS(Projects[RiskStatus] = "RED")
+			)
+		formatString: 0
+		lineageTag: 952ea06e-cda4-475b-a622-42796e6484d5
+
+	measure 'Red Project Rate' =
+			
+			DIVIDE(
+			    [Red Projects],
+			    [Total Projects],
+			    0
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 3a167b91-8b69-4fff-a7f4-68d66d21ede6
+
+	measure 'Total Annual Budget' =
+			
+			CALCULATE(
+			    SUM(Projects[AnnualBudget]),
+			    NOT(ISBLANK(Projects[AnnualBudget])),
+			    NOT(ISBLANK(Projects[ForecastExpenditure]))
+			)
+		formatString: \£#,0.0\m;-\£#,0.0\m;\£0.0\m
+		lineageTag: 25a3c272-7602-4c30-b0ba-b0b546b4fcc3
+
+	measure 'Total Forecast Expenditure' =
+			
+			CALCULATE(
+			    SUM(Projects[ForecastExpenditure]),
+			    NOT(ISBLANK(Projects[AnnualBudget])),
+			    NOT(ISBLANK(Projects[ForecastExpenditure]))
+			)
+		formatString: \£#,0.0\m;-\£#,0.0\m;\£0.0\m
+		lineageTag: 4a1a3671-785c-46c2-bdd5-c6841c662066
+
+	measure 'Net Budget Variance' =
+			
+			[Total Forecast Expenditure] - [Total Annual Budget]
+		formatString: +\£#,0.0\m;-\£#,0.0\m;\£0.0\m
+		lineageTag: 6e3888bc-4778-413b-9eeb-137f0f5dab45
+
+	measure 'Projects with Financial Data' =
+			
+			CALCULATE(
+			    COUNTROWS(Projects),
+			    NOT(ISBLANK(Projects[AnnualBudget])),
+			    NOT(ISBLANK(Projects[ForecastExpenditure]))
+			)
+		formatString: 0
+		lineageTag: e0d5ac3a-309e-432a-902e-f7be3548a671
+
+	measure 'Financial Data Coverage' =
+			
+			DIVIDE(
+			    [Projects with Financial Data],
+			    [Total Projects],
+			    0
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 9fd8b162-710e-4a80-a895-4098036de474
+
+	column 'Project Name'
+		dataType: string
+		lineageTag: e49085f8-edc5-4f86-862a-0157d549163f
+		summarizeBy: none
+		sourceColumn: Project Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		dataType: string
+		lineageTag: 40135a8b-79a0-4f10-9918-48221d078673
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Annual Report Category'
+		dataType: string
+		lineageTag: a948b67a-c0c7-48e9-9fc8-dced8ab68b3c
+		summarizeBy: none
+		sourceColumn: Annual Report Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Project Description'
+		dataType: string
+		lineageTag: af8ea763-8618-4520-a6a1-6ea34ccd206f
+		summarizeBy: none
+		sourceColumn: Project Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'IPA Delivery Confidence Assessment'
+		dataType: string
+		lineageTag: 9faf0773-efc6-42ba-acb7-ccec558f572c
+		summarizeBy: none
+		sourceColumn: IPA Delivery Confidence Assessment
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SRO Delivery Confidence Assessment'
+		dataType: string
+		lineageTag: f6a1991f-1f2b-42c8-b22f-12ae62277411
+		summarizeBy: none
+		sourceColumn: SRO Delivery Confidence Assessment
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Departmental Commentary on Delivery Confidence Assessment Rating'
+		dataType: string
+		lineageTag: 332ea0f5-42a5-4190-b84f-c84e12fffaab
+		summarizeBy: none
+		sourceColumn: Departmental Commentary on Delivery Confidence Assessment Rating
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start Date'
+		dataType: string
+		lineageTag: 53b9b02c-bb43-4cf6-b53b-909376df35df
+		summarizeBy: none
+		sourceColumn: Start Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'End Date'
+		dataType: string
+		lineageTag: 1b073c00-6b45-4043-983d-c5d1c76ab069
+		summarizeBy: none
+		sourceColumn: End Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Schedule Narrative'
+		dataType: string
+		lineageTag: 5ebf6365-3eb1-43bf-907d-28188595b5ef
+		summarizeBy: none
+		sourceColumn: Schedule Narrative
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Financial Year Baseline (£m, Presented in 2024/25 Real Prices)'
+		dataType: string
+		lineageTag: e4d45f33-ed08-4e7c-b6e2-361dbd07da23
+		summarizeBy: none
+		sourceColumn: Financial Year Baseline (£m, Presented in 2024/25 Real Prices)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Financial Year Forecast (£m, Presented in 2024/25 Real Prices)'
+		dataType: string
+		lineageTag: db93cbfc-8421-4680-b84a-95f460c66ae3
+		summarizeBy: none
+		sourceColumn: Financial Year Forecast (£m, Presented in 2024/25 Real Prices)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Financial Year Variance (%)'
+		dataType: string
+		lineageTag: 348832d2-f2ff-41e3-972e-b5e93d2a6cbd
+		summarizeBy: none
+		sourceColumn: Financial Year Variance (%)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'In Year Variance Narrative'
+		dataType: string
+		lineageTag: 0d19f6ea-9d3b-4154-a534-f2b07f73a152
+		summarizeBy: none
+		sourceColumn: In Year Variance Narrative
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Whole Life Cost (£m, Presented in 2024/25 Real Prices)'
+		dataType: string
+		lineageTag: d37ef2f6-a7fa-42d6-84f9-7bbe5a1ca7f0
+		summarizeBy: none
+		sourceColumn: Whole Life Cost (£m, Presented in 2024/25 Real Prices)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Costs Narrative'
+		dataType: string
+		lineageTag: 51ac8baa-7d79-4203-98cc-31486013bee6
+		summarizeBy: none
+		sourceColumn: Costs Narrative
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Benefits (£m, Presented in 2024/25 Real Prices)'
+		dataType: string
+		lineageTag: 415bb0e9-ca34-48ff-897b-9fec4da85032
+		summarizeBy: none
+		sourceColumn: Benefits (£m, Presented in 2024/25 Real Prices)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Benefits Narrative'
+		dataType: string
+		lineageTag: 50654525-7bae-4514-93a7-ef9d797e083e
+		summarizeBy: none
+		sourceColumn: Benefits Narrative
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Evaluation Plan and Registry Link'
+		dataType: string
+		lineageTag: b82058f6-c747-42d9-bf24-52cffbca3440
+		summarizeBy: none
+		sourceColumn: Evaluation Plan and Registry Link
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Senior Responsible Owner (SRO) Name'
+		dataType: string
+		lineageTag: 10f317a2-2e82-44bc-ae63-78dcdd005f13
+		summarizeBy: none
+		sourceColumn: Senior Responsible Owner (SRO) Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Major Projects ID'
+		dataType: string
+		lineageTag: 8f025046-1104-40a8-b5c6-4c89ea32f29b
+		summarizeBy: none
+		sourceColumn: Major Projects ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column AnnualBudget
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 829a24ce-cfa5-478b-b2db-fdeaeda46a65
+		summarizeBy: sum
+		sourceColumn: AnnualBudget
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ForecastExpenditure
+		dataType: double
+		formatString: #,0.0
+		lineageTag: dfa3fd55-0cd4-44be-a6dc-8d5c69044fc2
+		summarizeBy: sum
+		sourceColumn: ForecastExpenditure
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ReportedVariance
+		dataType: double
+		lineageTag: 1c51a785-fa91-4c0d-bbaa-9136a5216496
+		summarizeBy: sum
+		sourceColumn: ReportedVariance
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column WholeLifeCost
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 546dd908-96f7-41ef-ae6b-49eea0332a35
+		summarizeBy: sum
+		sourceColumn: WholeLifeCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RiskStatus
+		dataType: string
+		lineageTag: 18f0d026-d136-4649-b87b-cabf6149ed90
+		summarizeBy: none
+		sourceColumn: RiskStatus
+		sortByColumn: RiskStatusOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column AssessmentSource
+		dataType: string
+		lineageTag: 7d616e1c-ec10-42eb-976e-b59d27410ab5
+		summarizeBy: none
+		sourceColumn: AssessmentSource
+
+		annotation SummarizationSetBy = Automatic
+
+	column BudgetVariance
+		dataType: double
+		formatString: +#,0.0;-#,0.0;0.0
+		lineageTag: 6c5459de-7930-4582-8115-bf83f77ccd00
+		summarizeBy: sum
+		sourceColumn: BudgetVariance
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BudgetVariancePct
+		dataType: double
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: 98355cfc-c1b1-4a0e-8010-0c26a9c709b2
+		summarizeBy: sum
+		sourceColumn: BudgetVariancePct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RiskStatusOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bb2ac067-6b83-4bef-8242-62f3876e329f
+		summarizeBy: none
+		sourceColumn: RiskStatusOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Projects = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\NISTA_Major_Projects_Annual_Report_2025-2026_Data.csv"),[Delimiter=",", Columns=21, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}, {"Column2", type text}, {"Column3", type text}, {"Column4", type text}, {"Column5", type text}, {"Column6", type text}, {"Column7", type text}, {"Column8", type text}, {"Column9", type text}, {"Column10", type text}, {"Column11", type text}, {"Column12", type text}, {"Column13", type text}, {"Column14", type text}, {"Column15", type text}, {"Column16", type text}, {"Column17", type text}, {"Column18", type text}, {"Column19", type text}, {"Column20", type text}, {"Column21", type text}}),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Changed Type", [PromoteAllScalars=true]),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Promoted Headers",{{"Project Name", type text}, {"Department", type text}, {"Annual Report Category", type text}, {"Project Description", type text}, {"IPA Delivery Confidence Assessment", type text}, {"SRO Delivery Confidence Assessment", type text}, {"Departmental Commentary on Delivery Confidence Assessment Rating", type text}, {"Start Date", type text}, {"End Date", type text}, {"Schedule Narrative", type text}, {"Financial Year Baseline (£m, Presented in 2024/25 Real Prices)", type text}, {"Financial Year Forecast (£m, Presented in 2024/25 Real Prices)", type text}, {"Financial Year Variance (%)", type text}, {"In Year Variance Narrative", type text}, {"Whole Life Cost (£m, Presented in 2024/25 Real Prices)", type text}, {"Costs Narrative", type text}, {"Benefits (£m, Presented in 2024/25 Real Prices)", type text}, {"Benefits Narrative", type text}, {"Evaluation Plan and Registry Link", type text}, {"Senior Responsible Owner (SRO) Name", type text}, {"Major Projects ID", type text}}),
+				    #"Duplicated Column" = Table.DuplicateColumn(#"Changed Type1", "Financial Year Baseline (£m, Presented in 2024/25 Real Prices)", "Financial Year Baseline (£m, Presented in 2024/25 Real Prices) - Copy"),
+				    #"Renamed Columns" = Table.RenameColumns(#"Duplicated Column",{{"Financial Year Baseline (£m, Presented in 2024/25 Real Prices) - Copy", "AnnualBudget"}}),
+				    #"Changed Type with Locale" = Table.TransformColumnTypes(#"Renamed Columns", {{"AnnualBudget", type number}}, "en-GB"),
+				    #"Replaced Errors" = Table.ReplaceErrorValues(#"Changed Type with Locale", {{"AnnualBudget", null}}),
+				    #"Duplicated Column1" = Table.DuplicateColumn(#"Replaced Errors", "Financial Year Forecast (£m, Presented in 2024/25 Real Prices)", "Financial Year Forecast (£m, Presented in 2024/25 Real Prices) - Copy"),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Duplicated Column1",{{"Financial Year Forecast (£m, Presented in 2024/25 Real Prices) - Copy", "ForecastExpenditure"}}),
+				    #"Changed Type with Locale1" = Table.TransformColumnTypes(#"Renamed Columns1", {{"ForecastExpenditure", type number}}, "en-GB"),
+				    #"Replaced Errors1" = Table.ReplaceErrorValues(#"Changed Type with Locale1", {{"ForecastExpenditure", null}}),
+				    #"Duplicated Column2" = Table.DuplicateColumn(#"Replaced Errors1", "Financial Year Variance (%)", "Financial Year Variance (%) - Copy"),
+				    #"Renamed Columns2" = Table.RenameColumns(#"Duplicated Column2",{{"Financial Year Variance (%) - Copy", "ReportedVariance"}}),
+				    #"Changed Type with Locale2" = Table.TransformColumnTypes(#"Renamed Columns2", {{"ReportedVariance", type number}}, "en-GB"),
+				    #"Replaced Errors2" = Table.ReplaceErrorValues(#"Changed Type with Locale2", {{"ReportedVariance", null}}),
+				    #"Duplicated Column3" = Table.DuplicateColumn(#"Replaced Errors2", "Whole Life Cost (£m, Presented in 2024/25 Real Prices)", "Whole Life Cost (£m, Presented in 2024/25 Real Prices) - Copy"),
+				    #"Renamed Columns3" = Table.RenameColumns(#"Duplicated Column3",{{"Whole Life Cost (£m, Presented in 2024/25 Real Prices) - Copy", "WholeLifeCost"}}),
+				    #"Changed Type with Locale3" = Table.TransformColumnTypes(#"Renamed Columns3", {{"WholeLifeCost", type number}}, "en-GB"),
+				    #"Replaced Errors3" = Table.ReplaceErrorValues(#"Changed Type with Locale3", {{"WholeLifeCost", null}}),
+				    #"Added Custom" = Table.AddColumn(#"Replaced Errors3", "Custom", each if List.Contains({"RED", "AMBER", "GREEN"}, [IPA Delivery Confidence Assessment])
+				then [IPA Delivery Confidence Assessment]
+				else if List.Contains({"RED", "AMBER", "GREEN"}, [SRO Delivery Confidence Assessment])
+				then [SRO Delivery Confidence Assessment]
+				else "NOT RATED"),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Added Custom",{{"Custom", type text}}),
+				    #"Renamed Columns4" = Table.RenameColumns(#"Changed Type2",{{"Custom", "RiskStatus"}}),
+				    #"Added Custom1" = Table.AddColumn(#"Renamed Columns4", "AssessmentSource", each if List.Contains({"RED", "AMBER", "GREEN"}, [IPA Delivery Confidence Assessment])
+				then "IPA"
+				else if List.Contains({"RED", "AMBER", "GREEN"}, [SRO Delivery Confidence Assessment])
+				then "SRO"
+				else "Unavailable"),
+				    #"Changed Type3" = Table.TransformColumnTypes(#"Added Custom1",{{"AssessmentSource", type text}}),
+				    #"Added Custom2" = Table.AddColumn(#"Changed Type3", "BudgetVariance", each [ForecastExpenditure] - [AnnualBudget]),
+				    #"Added Custom3" = Table.AddColumn(#"Added Custom2", "BudgetVariancePct", each if [AnnualBudget] = null or [AnnualBudget] = 0
+				or [ForecastExpenditure] = null
+				then null
+				else ([ForecastExpenditure] - [AnnualBudget]) / [AnnualBudget]),
+				    #"Changed Type4" = Table.TransformColumnTypes(#"Added Custom3",{{"BudgetVariancePct", Percentage.Type}}),
+				    #"Added RiskStatusOrder" = Table.AddColumn(#"Changed Type4", "RiskStatusOrder", each if [RiskStatus] = "RED" then 1 else if [RiskStatus] = "AMBER" then 2 else if [RiskStatus] = "GREEN" then 3 else 4, Int64.Type)
+				in
+				    #"Added RiskStatusOrder"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

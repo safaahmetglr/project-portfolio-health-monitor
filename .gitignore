@@ -1,0 +1,9 @@
+# Power BI local cache and settings
+**/.pbi/
+
+# Local backups and working files
+_backup/
+
+# Windows folder metadata
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Project Portfolio Health Monitor"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "111d4039-8ccc-405d-a44a-034354f94f81"
+  }
+}

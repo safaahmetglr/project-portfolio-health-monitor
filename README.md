@@ -49,7 +49,7 @@ All figures come from the CSV and match the report.
 
 ## Tools used
 
-Power BI Desktop (Power BI Project format, PBIR report and TMDL model), Power Query, DAX.
+Power BI Desktop (Power BI Project format) and Power Query.
 
 ## Limitations
 
